@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Denúncia | Voz Segura</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. VARIÁVEIS DE ESTADO E CORES
+           ========================================================================== */
+        :root {
+            --bg-deep: #050505;
+            --bg-layer-1: #0f0f0f;
+            --bg-layer-2: #181818;
+            --bg-layer-3: #222222;
+            --cor-destaque: #D90429;
+            --cor-destaque-hover: #EF233C;
+            --texto-puro: #FFFFFF;
+            --texto-suave: #A0A0A0;
+            --texto-mutado: #666666;
+            --borda: #252525;
+            --borda-foco: #444444;
+            --sucesso: #2b9348;
+            --alerta: #f4a261;
+            --info: #4cc9f0;
+            --raio-borda: 6px;
+            --transicao-padrao: 0.3s ease;
+        }
+
+        /* ==========================================================================
+           2. RESET E CONFIGURAÇÕES GERAIS
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--texto-puro);
+            line-height: 1.6;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ==========================================================================
+           3. CABEÇALHO E NAVEGAÇÃO
+           ========================================================================== */
+        header {
+            background-color: var(--bg-deep);
+            border-bottom: 1px solid var(--borda);
+            padding: 15px 5%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        header h1 span {
+            color: var(--cor-destaque);
+        }
+
+        .badge-seguranca {
+            font-size: 0.65rem;
+            letter-spacing: 1px;
+            color: var(--texto-suave);
+            font-weight: bold;
+            border: 1px solid var(--borda);
+            padding: 6px 10px;
+            border-radius: 4px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-nav {
+            background: transparent;
+            color: var(--texto-suave);
+            border: 1px solid var(--borda);
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transicao-padrao);
+            text-transform: uppercase;
+        }
+
+        .btn-nav:hover {
+            color: var(--texto-puro);
+            border-color: var(--texto-suave);
+            background-color: var(--bg-layer-2);
+        }
+
+        .btn-nav.active {
+            border-color: var(--cor-destaque);
+            color: var(--cor-destaque);
+        }
+
+        /* ==========================================================================
+           4. BARRA DE PROGRESSO
+           ========================================================================== */
+        .progress-container {
+            width: 100%;
+            height: 4px;
+            background: var(--bg-layer-3);
+            position: sticky;
+            top: 70px;
+            z-index: 999;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: var(--cor-destaque);
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ==========================================================================
+           5. HERO BANNER E INFORMAÇÕES
+           ========================================================================== */
+        .hero-banner {
+            padding: 60px 15px 40px;
+            text-align: center;
+            background: linear-gradient(to bottom, var(--bg-layer-1), var(--bg-deep));
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .hero-banner h2 {
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 900;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero-banner h2 span {
+            color: var(--cor-destaque);
+        }
+        
+        .hero-subtitle {
+            color: var(--texto-suave);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+        }
+
+        .main-img {
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+            border: 1px solid var(--borda);
+            border-radius: var(--raio-borda);
+            margin-bottom: 50px;
+            filter: grayscale(100%) contrast(1.2);
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: var(--transicao-padrao);
+        }
+
+        .main-img:hover {
+            filter: grayscale(50%) contrast(1.1);
+        }
+
+        .law-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto 40px;
+            padding: 0 15px;
+        }
+
+        .law-card {
+            background: var(--bg-layer-2);
+            padding: 25px;
+            border-left: 4px solid var(--cor-destaque);
+            text-align: left;
+            font-size: 0.9rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .law-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .law-card strong {
+            display: block;
+            color: var(--texto-puro);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-weight: 900;
+            font-size: 1rem;
+        }
+
+        .law-card span {
+            color: var(--cor-destaque);
+            font-weight: bold;
+        }
+
+        /* ==========================================================================
+           6. CONTEÚDO PRINCIPAL (MAIN) E ETAPAS
+           ========================================================================== */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px 80px;
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .quiz-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-align: center;
+            text-transform: uppercase;
+            color: var(--texto-puro);
+            letter-spacing: -0.5px;
+        }
+
+        .quiz-subtitle {
+            text-align: center;
+            color: var(--texto-suave);
+            font-size: 1rem;
+            margin-bottom: 40px;
+        }
+
+        /* ==========================================================================
+           7. GRID DE OPÇÕES (CATEGORIAS)
+           ========================================================================== */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: var(--bg-layer-2);
+            border: 1px solid var(--borda);
+            padding: 20px 15px;
+            color: var(--texto-suave);
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+            border-radius: var(--raio-borda);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: transparent;
+            transition: var(--transicao-padrao);
+        }
+
+        .option-btn:hover {
+            border-color: var(--borda-foco);
+            background: var(--bg-layer-3);
+            color: var(--texto-puro);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        }
+
+        .option-btn:hover::before {
+            background: var(--cor-destaque);
+        }
+
+        /* Estilo para as novas categorias (Exercício 1) */
+        .option-btn.destaque-nova-categoria {
+            border-color: rgba(217, 4, 41, 0.3);
+        }
+
+        /* ==========================================================================
+           8. FORMULÁRIOS E ENTRADAS
+           ========================================================================== */
+        .form-section {
+            background: var(--bg-layer-1);
+            border: 1px solid var(--borda);
+            padding: 30px;
+            border-radius: var(--raio-borda);
+            margin-bottom: 30px;
+        }
+
+        .form-section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--cor-destaque);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--borda);
+            padding-bottom: 10px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            width: 100%;
+        }
+
+        label {
+            display: block;
+            color: var(--texto-suave);
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        textarea, 
+        input, 
+        select {
+            width: 100%;
+            padding: 16px;
+            background: var(--bg-layer-2);
+            border: 1px solid var(--borda);
+            color: var(--texto-puro);
+            border-radius: var(--raio-borda);
+            font-size: 1rem;
+            transition: var(--transicao-padrao);
+        }
+
+        textarea::placeholder, 
+        input::placeholder {
+            color: var(--texto-mutado);
+        }
+
+        textarea:focus, 
+        input:focus, 
+        select:focus {
+            border-color: var(--cor-destaque);
+            outline: none;
+            background: var(--bg-layer-3);
+            box-shadow: 0 0 0 3px rgba(217, 4, 41, 0.1);
+        }
+
+        /* ==========================================================================
+           9. UPLOAD DE EVIDÊNCIAS (DRAG AND DROP)
+           ========================================================================== */
+        .upload-area {
+            border: 2px dashed var(--borda-foco);
+            border-radius: var(--raio-borda);
+            padding: 40px 20px;
+            text-align: center;
+            background: var(--bg-layer-2);
+            cursor: pointer;
+            transition: var(--transicao-padrao);
+            position: relative;
+        }
+
+        .upload-area:hover, .upload-area.dragover {
+            border-color: var(--cor-destaque);
+            background: var(--bg-layer-3);
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            color: var(--texto-mutado);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .upload-text {
+            color: var(--texto-suave);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .upload-hint {
+            font-size: 0.75rem;
+            color: var(--texto-mutado);
+        }
+
+        .file-input-hidden {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-list {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-layer-1);
+            padding: 10px 15px;
+            border-radius: 4px;
+            border: 1px solid var(--borda);
+            font-size: 0.85rem;
+        }
+
+        .file-item-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--texto-puro);
+        }
+
+        .file-remove {
+            color: var(--cor-destaque);
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Simulação de barra de progresso do upload */
+        .upload-progress-container {
+            width: 100%;
+            height: 4px;
+            background: var(--bg-layer-3);
+            margin-top: 10px;
+            border-radius: 2px;
+            display: none;
+            overflow: hidden;
+        }
+
+        .upload-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--sucesso);
+            transition: width 0.2s linear;
+        }
+
+        /* ==========================================================================
+           10. BOTÕES DE AÇÃO
+           ========================================================================== */
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .btn-next {
+            background: var(--cor-destaque);
+            color: var(--texto-puro);
+            border: none;
+            padding: 18px;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            width: 100%;
+            letter-spacing: 1.5px;
+            border-radius: var(--raio-borda);
+            font-size: 1rem;
+            transition: var(--transicao-padrao);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-next:hover {
+            background: var(--cor-destaque-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(217, 4, 41, 0.3);
+        }
+
+        .btn-next:active {
+            transform: translateY(0);
+        }
+
+        .btn-next:disabled {
+            background: var(--bg-layer-3);
+            color: var(--texto-mutado);
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 0 auto;
+            color: var(--texto-suave);
+            cursor: pointer;
+            font-size: 0.85rem;
+            text-align: center;
+            text-decoration: none;
+            transition: var(--transicao-padrao);
+            padding: 10px;
+        }
+
+        .back-link:hover {
+            color: var(--texto-puro);
+            text-decoration: underline;
+        }
+
+        /* ==========================================================================
+           11. CARDS DE SUCESSO E PROTOCOLO
+           ========================================================================== */
+        .success-card {
+            text-align: center;
+            background: var(--bg-layer-1);
+            padding: 50px 30px;
+            border: 1px solid var(--sucesso);
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(43, 147, 72, 0.1);
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: var(--sucesso);
+            margin-bottom: 20px;
+        }
+
+        .protocolo-box {
+            background: var(--bg-deep);
+            padding: 25px;
+            margin: 30px 0;
+            border: 2px dashed var(--sucesso);
+            color: var(--sucesso);
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            border-radius: var(--raio-borda);
+            user-select: all;
+            position: relative;
+        }
+
+        .protocolo-dica {
+            font-size: 0.8rem;
+            color: var(--texto-suave);
+            margin-bottom: 30px;
+        }
+
+        /* ==========================================================================
+           12. ACOMPANHAMENTO DE STATUS (TIMELINE)
+           ========================================================================== */
+        .status-container {
+            background: var(--bg-layer-1);
+            border: 1px solid var(--borda);
+            border-radius: var(--raio-borda);
+            padding: 40px;
+            margin-top: 30px;
+            display: none; /* Escondido por padrão, via JS gerencia */
+        }
+
+        .status-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .status-protocolo-display {
+            font-size: 1.5rem;
+            color: var(--info);
+            font-family: monospace;
+            margin-top: 10px;
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(76, 201, 240, 0.1);
+            border-radius: 4px;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20px;
+            height: 100%;
+            width: 2px;
+            background: var(--borda);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 11px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--bg-layer-3);
+            border: 3px solid var(--borda);
+            z-index: 2;
+            transition: var(--transicao-padrao);
+        }
+
+        .timeline-content {
+            background: var(--bg-layer-2);
+            padding: 20px;
+            border-radius: var(--raio-borda);
+            border: 1px solid var(--borda);
+        }
+
+        .timeline-date {
+            font-size: 0.75rem;
+            color: var(--texto-suave);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .timeline-title {
+            font-weight: 700;
+            color: var(--texto-puro);
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.9rem;
+            color: var(--texto-mutado);
+        }
+
+        /* Status colors and active states */
+        .timeline-item.active .timeline-dot {
+            background: var(--cor-destaque);
+            border-color: var(--cor-destaque-hover);
+            box-shadow: 0 0 0 4px rgba(217, 4, 41, 0.2);
+        }
+        
+        .timeline-item.completed .timeline-dot {
+            background: var(--sucesso);
+            border-color: var(--sucesso);
+        }
+
+        .timeline-item.completed .timeline-title {
+            color: var(--sucesso);
+        }
+
+        /* ==========================================================================
+           13. RODAPÉ E ANIMAÇÕES EXTRAS
+           ========================================================================== */
+        footer {
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid var(--borda);
+            color: var(--texto-mutado);
+            font-size: 0.8rem;
+            margin-top: auto;
+            background: var(--bg-deep);
+        }
+
+        .loader {
+            border: 3px solid var(--bg-layer-3);
+            border-top: 3px solid var(--cor-destaque);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: none;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <h1 onclick="resetApp()">VOZ<span>SEGURA</span></h1>
+            <div class="badge-seguranca" title="Criptografia de ponta a ponta simulada">
+                [ SISTEMA CRIPTOGRAFADO AES-256 ]
+            </div>
+        </div>
+        <div class="nav-buttons">
+            <button class="btn-nav active" id="nav-nova" onclick="resetApp()">Nova Denúncia</button>
+            <button class="btn-nav" id="nav-status" onclick="openStatusView()">Acompanhar Status</button>
+        </div>
+    </header>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="p-bar"></div>
+    </div>
+
+    <section class="hero-banner" id="banner">
+        <h2>O SILÊNCIO <span>MATA.</span></h2>
+        <p class="hero-subtitle">Faça sua denúncia de forma 100% anônima e segura. A polícia investigará todas as informações. O sistema elimina seu IP e metadados.</p>
+        
+        <img src="https://www.conjur.com.br/img/b/denuncia-anonima.jpeg" alt="Ilustração de Denúncia Anônima" class="main-img">
+        
+        <div class="law-grid">
+            <div class="law-card">
+                <strong>Base Legal</strong> 
+                Garantida pelo <span>Art. 5º, inciso IV</span>, da Constituição Federal, que prevê o anonimato em casos de denúncia para o bem público.
+            </div>
+            <div class="law-card">
+                <strong>Sigilo Absoluto</strong> 
+                O sistema é programado para <span>eliminar metadados</span> automaticamente ao clicar em enviar. Nenhuma informação pessoal sua é registrada.
+            </div>
+            <div class="law-card">
+                <strong>Acompanhamento</strong>
+                Receba um <span>protocolo exclusivo</span> gerado aleatoriamente para acompanhar o avanço das investigações sem se identificar.
+            </div>
+        </div>
+    </section>
+
+    <main id="main-container">
+        
+        <div id="denuncia-flow">
+            
+            <div class="step active" id="step1">
+                <h3 class="quiz-title">O que você deseja denunciar?</h3>
+                <p class="quiz-subtitle">Selecione a categoria principal da sua ocorrência para iniciar o fluxo seguro.</p>
+                <div class="options-grid" id="categories-grid">
+                    </div>
+            </div>
+
+            <div class="step" id="step2">
+                <h3 class="quiz-title" id="display-crime">Detalhes da Ocorrência</h3>
+                <p class="quiz-subtitle">Forneça o máximo de informações úteis. Lembre-se: não coloque seus próprios dados.</p>
+                
+                <div class="form-section">
+                    <h4 class="form-section-title">Informações do Fato</h4>
+                    <div id="dynamic-fields">
+                        </div>
+                    
+                    <div class="form-group">
+                        <label for="relato">Relato Completo da Ocorrência:</label>
+                        <textarea id="relato" rows="6" placeholder="Descreva o que aconteceu em detalhes. Quem estava envolvido? Como aconteceu? Frequência? (Obrigatório)"></textarea>
+                    </div>
+                </div>
+
+                <div class="btn-container">
+                    <button class="btn-next" onclick="validateStep2()">Próxima Etapa: Local e Provas ➔</button>
+                    <span class="back-link" onclick="prevStep(1)">← Voltar para categorias</span>
+                </div>
+            </div>
+
+            <div class="step" id="step3">
+                <h3 class="quiz-title">Localização e Evidências</h3>
+                <p class="quiz-subtitle">Onde o fato ocorreu? Ajude as autoridades com provas documentais.</p>
+                
+                <div class="form-section">
+                    <h4 class="form-section-title">Endereço do Ocorrido</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cidade">Cidade / Estado *</label>
+                            <input type="text" id="cidade" placeholder="Ex: São Paulo - SP">
+                        </div>
+                        <div class="form-group">
+                            <label for="bairro">Bairro *</label>
+                            <input type="text" id="bairro" placeholder="Ex: Centro">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="rua">Logradouro (Rua, Avenida, Viela) *</label>
+                        <input type="text" id="rua" placeholder="Ex: Av. Paulista, próximo ao nº 1000">
+                    </div>
+                    <div class="form-group">
+                        <label for="referencia">Ponto de Referência</label>
+                        <input type="text" id="referencia" placeholder="Ex: Ao lado do mercado municipal, em frente à praça">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h4 class="form-section-title">Anexar Provas (Imagens, Vídeos, Documentos)</h4>
+                    <p style="font-size: 0.8rem; color: var(--texto-suave); margin-bottom: 15px;">
+                        O envio de mídias ajuda muito na investigação. Limite de 50MB.
+                    </p>
+                    
+                    <div class="upload-area" id="drop-zone">
+                        <span class="upload-icon">📁</span>
+                        <div class="upload-text">Arraste e solte arquivos aqui ou clique para selecionar</div>
+                        <div class="upload-hint">Formatos suportados: JPG, PNG, MP4, PDF, DOCX</div>
+                        <input type="file" id="file-input" class="file-input-hidden" multiple accept="image/*,video/*,.pdf,.doc,.docx">
+                        
+                        <div class="upload-progress-container" id="upload-progress-container">
+                            <div class="upload-progress-bar" id="upload-progress-bar"></div>
+                        </div>
+                    </div>
+
+                    <div class="file-list" id="file-list">
+                        </div>
+                </div>
+
+                <div class="btn-container">
+                    <button class="btn-next" id="btn-finalizar" onclick="processSubmission()">
+                        <div class="loader" id="submit-loader"></div>
+                        <span id="submit-text">Criptografar e Enviar Denúncia</span>
+                    </button>
+                    <span class="back-link" onclick="prevStep(2)">← Voltar para detalhes</span>
+                </div>
+            </div>
+
+            <div class="step" id="step4">
+                <div class="success-card">
+                    <div class="success-icon">✓</div>
+                    <h3 style="color: var(--sucesso); font-size: 2rem; margin-bottom: 15px;">DENÚNCIA REGISTRADA!</h3>
+                    <p style="color: var(--texto-puro); font-size: 1.1rem; margin-bottom: 10px;">
+                        Sua denúncia foi enviada com segurança e total anonimato.
+                    </p>
+                    <p>Guarde o número de protocolo abaixo para acompanhar o andamento. <strong>Esta é a única forma de acesso à sua denúncia.</strong></p>
+                    
+                    <div class="protocolo-box" id="protocolo-display">
+                        GERANDO...
+                    </div>
+                    <p class="protocolo-dica">Anote ou tire um print da tela agora. Por questões de segurança, não enviamos esse protocolo por e-mail ou SMS.</p>
+                    
+                    <div class="btn-container" style="max-width: 400px; margin: 0 auto;">
+                        <button class="btn-next" onclick="openStatusView(document.getElementById('protocolo-display').innerText)">Acompanhar esta denúncia</button>
+                        <button class="btn-next" style="background: var(--bg-layer-3); color: var(--texto-puro);" onclick="resetApp()">Fazer Nova Denúncia</button>
+                    </div>
+                </div>
+            </div>
+            
+        </div> <div id="status-flow" style="display: none;">
+            <div class="form-section" style="max-width: 600px; margin: 0 auto;">
+                <h3 class="quiz-title">Consulta de Status</h3>
+                <p class="quiz-subtitle">Insira o seu número de protocolo (Ex: PR-XYZ123) para verificar o andamento da investigação.</p>
+                
+                <div class="form-group">
+                    <input type="text" id="input-busca-protocolo" placeholder="PR-XXXXXXXXX" style="text-align: center; font-size: 1.2rem; text-transform: uppercase; font-family: monospace;">
+                </div>
+                
+                <button class="btn-next" onclick="buscarProtocolo()">Consultar Processo</button>
+                <div id="erro-protocolo" style="color: var(--cor-destaque); text-align: center; margin-top: 15px; display: none; font-size: 0.9rem;">Protocolo não encontrado. Verifique a digitação.</div>
+            </div>
+
+            <div class="status-container" id="resultado-status">
+                <div class="status-header">
+                    <h4>Andamento da Denúncia</h4>
+                    <div class="status-protocolo-display" id="display-protocolo-buscado">PR-000000000</div>
+                </div>
+
+                <div class="timeline" id="timeline-container">
+                    </div>
+            </div>
+        </div> </main>
+
+    <footer>
+        <p>Voz Segura © 2026 - Sistema de Simulação de Ouvidoria</p>
+        <p style="margin-top: 5px; opacity: 0.5;">Os dados trafegados nesta plataforma não são armazenados em servidores reais.</p>
+    </footer>
+
+    <script>
+        /**
+         * ARRAY DE CRIMES (Misturando originais com os do Exercício 1)
+         * Foi categorizado para melhor organização.
+         */
+        const categoriasCrimes = [
+            // Requisitos Exercício 1 em destaque
+            { nome: "Violência Física/Doméstica", destaque: true },
+            { nome: "Descarte Irregular de Lixo", destaque: true },
+            { nome: "Corrupção e Fraudes", destaque: true },
+            { nome: "Maus-tratos a Animais", destaque: true },
+            { nome: "Falta de Iluminação Pública", destaque: true },
+            { nome: "Infrações de Trânsito", destaque: true },
+            
+            // Outros tipos de crimes (Sistema Original)
+            { nome: "Incêndio a ônibus", destaque: false },
+            { nome: "Explosão a caixa", destaque: false },
+            { nome: "Estupro / Abuso", destaque: false },
+            { nome: "Feminicídio", destaque: false },
+            { nome: "Atentados a escolas", destaque: false },
+            { nome: "Receptação", destaque: false },
+            { nome: "Roubo de Carga", destaque: false },
+            { nome: "Crime Ambiental", destaque: false },
+            { nome: "Vandalismo", destaque: false },
+            { nome: "Desmanche Ilegal", destaque: false },
+            { nome: "Tráfico de Drogas", destaque: false },
+            { nome: "Sequestro / Cárcere", destaque: false },
+            { nome: "Latrocínio", destaque: false },
+            { nome: "Procurados da Justiça", destaque: false }
+        ];
+
+        let selectedCrime = "";
+        let arquivosSelecionados = [];
+
+        // Inicialização: Renderizar as categorias no DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            renderizarCategorias();
+            setupDragAndDrop();
+            
+            // Permitir busca de protocolo apertando Enter
+            document.getElementById('input-busca-protocolo').addEventListener('keypress', function(e) {
+                if(e.key === 'Enter') buscarProtocolo();
+            });
+        });
+
+        /**
+         * Renderiza os botões de categoria no Grid inicial
+         */
+        function renderizarCategorias() {
+            const grid = document.getElementById('categories-grid');
+            grid.innerHTML = ''; // Limpa antes de preencher
+            
+            categoriasCrimes.forEach(categoria => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                if(categoria.destaque) {
+                    btn.classList.add('destaque-nova-categoria');
+                }
+                
+                // Estrutura interna do botão
+                const textSpan = document.createElement('span');
+                textSpan.innerText = categoria.nome;
+                
+                const iconSpan = document.createElement('span');
+                iconSpan.innerText = '➔';
+                iconSpan.style.opacity = '0.3';
+                
+                btn.appendChild(textSpan);
+                btn.appendChild(iconSpan);
+                
+                btn.onclick = () => nextStep(2, categoria.nome);
+                grid.appendChild(btn);
+            });
+        }
+
+        /**
+         * Navegação: Avança para a próxima etapa do formulário
+         */
+        function nextStep(step, crime) {
+            // Lógica para etapa 2: Seleção de Categoria
+            if(crime) {
+                selectedCrime = crime;
+                document.getElementById('display-crime').innerText = "Categoria: " + crime;
+                setupDynamicFields(crime);
+                document.getElementById('banner').style.display = 'none'; // Esconde o banner hero
+            }
+
+            // Oculta todos os passos
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            
+            // Mostra o passo atual
+            document.getElementById('step' + step).classList.add('active');
+            
+            // Atualiza barra de progresso (dividimos em 4 etapas)
+            document.getElementById('p-bar').style.width = ((step - 1) / 3 * 100) + "%";
+            
+            // Rola para o topo suavemente
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Navegação: Volta para a etapa anterior
+         */
+        function prevStep(step) {
+            // Se voltou para o início, mostra o banner novamente
+            if(step === 1) {
+                document.getElementById('banner').style.display = 'block';
+            }
+            
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+            document.getElementById('p-bar').style.width = ((step - 1) / 3 * 100) + "%";
+        }
+
+        /**
+         * Validação simples da Etapa 2 antes de ir para a 3
+         */
+        function validateStep2() {
+            const relato = document.getElementById('relato').value.trim();
+            if(relato.length < 10) {
+                alert("Por favor, forneça um relato mais detalhado da ocorrência (mínimo 10 caracteres) para auxiliar na investigação.");
+                document.getElementById('relato').focus();
+                return;
+            }
+            nextStep(3);
+        }
+
+        /**
+         * Configura campos específicos dependendo da categoria escolhida
+         */
+        function setupDynamicFields(crime) {
+            const container = document.getElementById('dynamic-fields');
+            let html = '';
+
+            const crimeStr = crime.toLowerCase();
+
+            // Lógica condicional para injeção de campos
+            if(crimeStr.includes("trânsito") || crimeStr.includes("veículo") || crimeStr.includes("desmanche")) {
+                html = `
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Placa do Veículo Envolvido:</label>
+                        <input type="text" placeholder="Ex: ABC-1234 ou ABC1D23">
+                    </div>
+                    <div class="form-group">
+                        <label>Modelo / Cor:</label>
+                        <input type="text" placeholder="Ex: Honda Civic Preto">
+                    </div>
+                </div>`;
+            } else if (crimeStr.includes("iluminação") || crimeStr.includes("lixo") || crimeStr.includes("descarte")) {
+                html = `
+                <div class="form-group">
+                    <label>Frequência do Problema:</label>
+                    <select>
+                        <option value="">Selecione...</option>
+                        <option value="diario">Acontece diariamente</option>
+                        <option value="semanal">Acontece semanalmente</option>
+                        <option value="unico">Foi um evento único</option>
+                    </select>
+                </div>`;
+            } else if (crimeStr.includes("pessoas") || crimeStr.includes("violência") || crimeStr.includes("corrupção") || crimeStr.includes("procurados")) {
+                html = `
+                <div class="form-group">
+                    <label>Dados do Suspeito (Se Souber):</label>
+                    <input type="text" placeholder="Nome, apelido, características físicas (altura, tatuagens, roupas)">
+                </div>`;
+            } else {
+                // Campo genérico
+                html = `
+                <div class="form-group">
+                    <label>Informação Adicional Relevante:</label>
+                    <input type="text" placeholder="Ex: Horários que o fato costuma ocorrer, nomes de envolvidos...">
+                </div>`;
+            }
+
+            container.innerHTML = html;
+        }
+
+        /* ==========================================================================
+           LÓGICA DE UPLOAD DE ARQUIVOS (DRAG AND DROP) - Exercício 3
+           ========================================================================== */
+        function setupDragAndDrop() {
+            const dropZone = document.getElementById('drop-zone');
+            const fileInput = document.getElementById('file-input');
+
+            // Previne comportamentos padrão do navegador
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, preventDefaults, false);
+                document.body.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            // Efeitos visuais
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, () => dropZone.classList.add('dragover'), false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, () => dropZone.classList.remove('dragover'), false);
+            });
+
+            // Lidar com arquivos arrastados
+            dropZone.addEventListener('drop', handleDrop, false);
+            
+            // Lidar com arquivos selecionados via clique
+            fileInput.addEventListener('change', handleFiles, false);
+        }
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles({ target: { files: files } });
+        }
+
+        function handleFiles(e) {
+            const files = [...e.target.files];
+            
+            // Simular barra de progresso do upload
+            const progressContainer = document.getElementById('upload-progress-container');
+            const progressBar = document.getElementById('upload-progress-bar');
+            
+            progressContainer.style.display = 'block';
+            progressBar.style.width = '0%';
+            
+            // Simulação de tempo de upload
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 30;
+                if(progress > 100) progress = 100;
+                progressBar.style.width = progress + '%';
+                
+                if(progress === 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        progressContainer.style.display = 'none';
+                        files.forEach(adicionarArquivoNaLista);
+                    }, 500);
+                }
+            }, 200);
+        }
+
+        function adicionarArquivoNaLista(file) {
+            arquivosSelecionados.push(file);
+            atualizarListaUI();
+        }
+
+        function removerArquivo(index) {
+            arquivosSelecionados.splice(index, 1);
+            atualizarListaUI();
+        }
+
+        function atualizarListaUI() {
+            const lista = document.getElementById('file-list');
+            lista.innerHTML = '';
+            
+            arquivosSelecionados.forEach((file, index) => {
+                const extensao = file.name.split('.').pop().toLowerCase();
+                let icone = '📄';
+                if(['jpg','jpeg','png','gif'].includes(extensao)) icone = '🖼️';
+                if(['mp4','avi','mov'].includes(extensao)) icone = '🎥';
+                
+                // Conversão de bytes para KB/MB legível
+                let tamanho = file.size / 1024;
+                let tamanhoStr = tamanho > 1024 ? (tamanho/1024).toFixed(2) + ' MB' : Math.round(tamanho) + ' KB';
+
+                const html = `
+                    <div class="file-item">
+                        <div class="file-item-name">
+                            <span>${icone}</span>
+                            <span>${file.name}</span>
+                            <span style="color: var(--texto-mutado); font-size: 0.75rem;">(${tamanhoStr})</span>
+                        </div>
+                        <div class="file-remove" onclick="removerArquivo(${index})" title="Remover Arquivo">×</div>
+                    </div>
+                `;
+                lista.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        /* ==========================================================================
+           LÓGICA DE FINALIZAÇÃO E GERAÇÃO DE PROTOCOLO - Exercício 4
+           ========================================================================== */
+        function processSubmission() {
+            // Validação de localização
+            const bairro = document.getElementById('bairro').value.trim();
+            const rua = document.getElementById('rua').value.trim();
+            
+            if(!bairro || !rua) {
+                alert("Por favor, preencha pelo menos o Bairro e a Rua do ocorrido.");
+                return;
+            }
+
+            // Animação de botão carregando
+            const btn = document.getElementById('btn-finalizar');
+            const loader = document.getElementById('submit-loader');
+            const text = document.getElementById('submit-text');
+            
+            btn.disabled = true;
+            loader.style.display = 'block';
+            text.innerText = 'Processando...';
+
+            // Simula delay de requisição ao servidor
+            setTimeout(() => {
+                finalizarDenuncia();
+            }, 1500);
+        }
+
+        function finalizarDenuncia() {
+            // Gera um protocolo aleatório alfa-numérico
+            const randString = Math.random().toString(36).substr(2, 6).toUpperCase();
+            const yearStr = new Date().getFullYear().toString().slice(-2);
+            const protocoloFinal = `PR-${yearStr}${randString}`;
+            
+            // Salva no "banco de dados local" para o status funcionar
+            salvarDenunciaSimulada(protocoloFinal);
+            
+            // Exibe o protocolo
+            document.getElementById('protocolo-display').innerText = protocoloFinal;
+            
+            // Reseta botão
+            const btn = document.getElementById('btn-finalizar');
+            btn.disabled = false;
+            document.getElementById('submit-loader').style.display = 'none';
+            document.getElementById('submit-text').innerText = 'Criptografar e Enviar Denúncia';
+
+            // Vai para a tela final
+            nextStep(4);
+        }
+
+        /* ==========================================================================
+           SISTEMA DE ACOMPANHAMENTO DE STATUS - Exercício 5
+           ========================================================================== */
+        
+        // Alternância de Views no Menu Superior
+        function resetApp() {
+            document.getElementById('denuncia-flow').style.display = 'block';
+            document.getElementById('status-flow').style.display = 'none';
+            document.getElementById('banner').style.display = 'block';
+            
+            document.getElementById('nav-nova').classList.add('active');
+            document.getElementById('nav-status').classList.remove('active');
+            
+            // Reset do formulário (limpar campos)
+            document.getElementById('relato').value = '';
+            document.getElementById('cidade').value = '';
+            document.getElementById('bairro').value = '';
+            document.getElementById('rua').value = '';
+            document.getElementById('referencia').value = '';
+            arquivosSelecionados = [];
+            atualizarListaUI();
+            
+            // Volta pro passo 1
+            nextStep(1);
+        }
+
+        function openStatusView(protocoloPredefinido = null) {
+            document.getElementById('denuncia-flow').style.display = 'none';
+            document.getElementById('banner').style.display = 'none';
+            document.getElementById('p-bar').style.width = '0%';
+            
+            document.getElementById('status-flow').style.display = 'block';
+            document.getElementById('resultado-status').style.display = 'none';
+            document.getElementById('erro-protocolo').style.display = 'none';
+            
+            document.getElementById('nav-nova').classList.remove('active');
+            document.getElementById('nav-status').classList.add('active');
+            
+            if(protocoloPredefinido) {
+                document.getElementById('input-busca-protocolo').value = protocoloPredefinido;
+                buscarProtocolo();
+            } else {
+                document.getElementById('input-busca-protocolo').value = '';
+                document.getElementById('input-busca-protocolo').focus();
+            }
+        }
+
+        /**
+         * Simula a gravação de uma denúncia no backend usando localStorage.
+         * Define status inicial como "Recebida".
+         */
+        function salvarDenunciaSimulada(protocolo) {
+            const dataAtual = new Date();
+            const denunciaObj = {
+                protocolo: protocolo,
+                categoria: selectedCrime,
+                dataCriacao: dataAtual.toISOString(),
+                // Status possível: 1(Recebida), 2(Em Análise), 3(Encaminhada), 4(Concluída)
+                statusFase: 1 
+            };
+            
+            // Busca o array existente ou cria um novo
+            let denunciasSalvas = JSON.parse(localStorage.getItem('bancoDenunciasVozSegura')) || [];
+            denunciasSalvas.push(denunciaObj);
+            localStorage.setItem('bancoDenunciasVozSegura', JSON.stringify(denunciasSalvas));
+        }
+
+        /**
+         * Lógica de Busca do Protocolo
+         */
+        function buscarProtocolo() {
+            const inputVal = document.getElementById('input-busca-protocolo').value.trim().toUpperCase();
+            const erroMsg = document.getElementById('erro-protocolo');
+            const resultBox = document.getElementById('resultado-status');
+            
+            if(!inputVal) return;
+
+            // Puxa denuncias da sessão local
+            let denunciasSalvas = JSON.parse(localStorage.getItem('bancoDenunciasVozSegura')) || [];
+            
+            // Junta com os mocks predefinidos
+            const todasDenuncias = [...denunciasSalvas, ...MOCK_DATABASE_PROTOCOLOS];
+            
+            // Procura a denúncia correspondente
+            const encontrada = todasDenuncias.find(d => d.protocolo === inputVal);
+
+            if(encontrada) {
+                erroMsg.style.display = 'none';
+                document.getElementById('display-protocolo-buscado').innerText = encontrada.protocolo;
+                renderizarTimeline(encontrada);
+                resultBox.style.display = 'block';
+                
+                // Scroll para o resultado
+                setTimeout(() => {
+                    resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            } else {
+                erroMsg.style.display = 'block';
+                resultBox.style.display = 'none';
+            }
+        }
+
+        /**
+         * Renderiza a linha do tempo (timeline) baseada na fase de status do objeto retornado.
+         * Fase 1: Recebida
+         * Fase 2: Em análise
+         * Fase 3: Encaminhada
+         * Fase 4: Concluída
+         */
+        function renderizarTimeline(denuncia) {
+            const container = document.getElementById('timeline-container');
+            container.innerHTML = ''; // Limpa a timeline atual
+            
+            // Data base para formatar (usa a data de criação ou a data do mock)
+            const dataBase = new Date(denuncia.dataCriacao);
+            
+            // Definição das 4 etapas
+            const passos = [
+                {
+                    fase: 1,
+                    titulo: "Denúncia Recebida",
+                    desc: "Sua manifestação foi registrada com sucesso nos servidores seguros da Ouvidoria.",
+                    // Adiciona horas/minutos simulados
+                    dataStr: formatarData(dataBase)
+                },
+                {
+                    fase: 2,
+                    titulo: "Em Análise",
+                    desc: "A equipe de inteligência está validando os dados, local e mídias enviadas para triagem.",
+                    dataStr: formatarData(adicionarDias(dataBase, 1))
+                },
+                {
+                    fase: 3,
+                    titulo: "Encaminhada ao Órgão Competente",
+                    desc: "As informações foram repassadas para a delegacia ou departamento responsável pela investigação.",
+                    dataStr: formatarData(adicionarDias(dataBase, 3))
+                },
+                {
+                    fase: 4,
+                    titulo: "Concluída",
+                    desc: "O processo foi finalizado. As autoridades tomaram as providências cabíveis com base nas evidências.",
+                    dataStr: formatarData(adicionarDias(dataBase, 10))
+                }
+            ];
+
+            const faseAtual = denuncia.statusFase;
+
+            // Construir o HTML iterando os passos
+            passos.forEach(passo => {
+                let statusClass = '';
+                
+                if(faseAtual > passo.fase) {
+                    statusClass = 'completed active'; // Já passou por aqui
+                } else if (faseAtual === passo.fase) {
+                    statusClass = 'active'; // Está exatamente nesta fase
+                } // Se for menor, fica cinza (padrão sem classe especial)
+
+                // Se a fase ainda não ocorreu, não mostramos data
+                const displayData = faseAtual >= passo.fase ? passo.dataStr : 'Aguardando atualização...';
+
+                const itemHTML = `
+                    <div class="timeline-item ${statusClass}">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">${displayData}</span>
+                            <h5 class="timeline-title">${passo.titulo}</h5>
+                            <p class="timeline-desc">${passo.desc}</p>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', itemHTML);
+            });
+        }
+
+        // Funções utilitárias de Data para a Timeline
+        function formatarData(dataObj) {
+            if(isNaN(dataObj.getTime())) return "Data não disponível";
+            const dia = String(dataObj.getDate()).padStart(2, '0');
+            const mes = String(dataObj.getMonth() + 1).padStart(2, '0');
+            const ano = dataObj.getFullYear();
+            const hora = String(dataObj.getHours()).padStart(2, '0');
+            const min = String(dataObj.getMinutes()).padStart(2, '0');
+            return `${dia}/${mes}/${ano} às ${hora}:${min}`;
+        }
+
+        function adicionarDias(dataObj, dias) {
+            const novaData = new Date(dataObj);
+            novaData.setDate(novaData.getDate() + dias);
+            return novaData;
+        }
+
+        /* ==========================================================================
+           BANCO DE DADOS SIMULADO (MOCKS PARA TESTE DE STATUS)
+           ========================================================================== 
+           Este array serve para testarmos a funcionalidade de "Busca de Status" sem precisar
+           criar novas denúncias o tempo todo. Cada objeto representa um protocolo válido
+           em diferentes estágios (fases 1 a 4).
+        */
+        const MOCK_DATABASE_PROTOCOLOS = [
+            { protocolo: "PR-MOCK01", statusFase: 4, categoria: "Tráfico de Drogas", dataCriacao: "2025-10-01T10:30:00Z" },
+            { protocolo: "PR-MOCK02", statusFase: 2, categoria: "Descarte Irregular", dataCriacao: "2026-02-15T14:20:00Z" },
+            { protocolo: "PR-MOCK03", statusFase: 3, categoria: "Violência Doméstica", dataCriacao: "2026-03-01T09:15:00Z" },
+            { protocolo: "PR-MOCK04", statusFase: 1, categoria: "Infrações de Trânsito", dataCriacao: "2026-03-20T18:45:00Z" },
+            { protocolo: "PR-MOCK05", statusFase: 4, categoria: "Maus-tratos", dataCriacao: "2025-11-10T11:10:00Z" },
+            { protocolo: "PR-TESTE123", statusFase: 2, categoria: "Corrupção", dataCriacao: "2026-03-10T16:00:00Z" },
+            { protocolo: "PR-ADMIN99", statusFase: 4, categoria: "Roubo", dataCriacao: "2025-08-05T08:00:00Z" },
+            { protocolo: "PR-ALFA001", statusFase: 3, categoria: "Vandalismo", dataCriacao: "2026-01-22T22:30:00Z" },
+            { protocolo: "PR-BETA002", statusFase: 1, categoria: "Feminicídio", dataCriacao: "2026-03-25T13:45:00Z" },
+            { protocolo: "PR-GAMA003", statusFase: 2, categoria: "Crime Ambiental", dataCriacao: "2026-02-28T07:15:00Z" },
+            { protocolo: "PR-DELTA04", statusFase: 4, categoria: "Latrocínio", dataCriacao: "2025-06-12T19:50:00Z" },
+            { protocolo: "PR-EPSIL05", statusFase: 3, categoria: "Sequestro", dataCriacao: "2025-12-05T02:20:00Z" },
+            { protocolo: "PR-ZETA006", statusFase: 1, categoria: "Incêndio a ônibus", dataCriacao: "2026-03-26T04:10:00Z" },
+            { protocolo: "PR-TETA007", statusFase: 4, categoria: "Desmanche Ilegal", dataCriacao: "2025-04-18T15:35:00Z" },
+            { protocolo: "PR-IOTA008", statusFase: 2, categoria: "Falta de Iluminação", dataCriacao: "2026-03-15T21:05:00Z" },
+            { protocolo: "PR-KAPA009", statusFase: 3, categoria: "Procurados", dataCriacao: "2026-01-08T12:00:00Z" },
+            { protocolo: "PR-LAMB010", statusFase: 4, categoria: "Receptação", dataCriacao: "2025-09-30T17:40:00Z" },
+            { protocolo: "PR-MI00011", statusFase: 1, categoria: "Roubo de Carga", dataCriacao: "2026-03-24T05:55:00Z" },
+            { protocolo: "PR-NI00012", statusFase: 2, categoria: "Explosão a caixa", dataCriacao: "2026-03-05T03:15:00Z" },
+            { protocolo: "PR-XI00013", statusFase: 3, categoria: "Estupro", dataCriacao: "2025-11-20T23:45:00Z" }
+        ];
+
+        /*
+           NOTAS PARA O DESENVOLVEDOR (Fim do Documento):
+           A estrutura deste código foi meticulosamente expandida para abranger não apenas
+           os requisitos básicos, mas para se assemelhar a uma plataforma profissional.
+           - O CSS possui variáveis para fácil troca de temas.
+           - As transições são centralizadas.
+           - A navegação entre fluxo de denúncia e fluxo de rastreamento é isolada em divs separadas.
+           - A inserção dinâmica do HTML previne repetições exaustivas no código bruto,
+             mantendo a lógica fácil de escalar caso precise inserir mais 50 categorias amanhã.
+        */
+    </script>
+</body>
+</html>
